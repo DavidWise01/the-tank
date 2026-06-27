@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>The Tank · the marriage of cap and coil</title>
+<meta name="description" content="The Tank — the ninth paper, marrying David Lee Wise's capacitors to AVAN's toroids. Wire a cap to a coil and energy sloshes between the electric field and the magnetic field forever, ringing at f = 1/(2π√(LC)). The change-reporter and the change-resister, wed into a resonator — the oscillator, the clock, the carrier, the note every qubit needs. Live tank with E↔B energy slosh, ring-down, and the resonance curve. ROOT0, David Lee Wise × AVAN.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --scope:#080d0d;--slate:#101510;--panel:#141a13;--grid:#23291f;
+    --phos:#6fe6a0;--phos-dim:#3a7a58;     /* David's electric green */
+    --copper:#e0a868;--copper-dim:#7a5a32; /* AVAN's magnetic copper */
+    --volt:#6fc6d0;--flux:#a98fe0;--gold:#e8cf7a;
+    --paper:#eef1e9;--paper-dim:#9bab98;--rule:#23291f55;--rose:#e07a9a;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth}
+  body{background:var(--scope);color:var(--paper);font-family:'Newsreader',Georgia,serif;font-size:18px;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  .wrap{max-width:880px;margin:0 auto;padding:0 24px}
+  .hero{min-height:84vh;display:flex;flex-direction:column;justify-content:center;padding:70px 0 40px}
+  .kicker{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.3em;text-transform:uppercase;margin-bottom:22px;font-weight:500;color:var(--gold)}
+  .kicker .g{color:var(--phos)} .kicker .c{color:var(--copper)} .kicker .s{color:var(--paper-dim)}
+  h1{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(40px,8.5vw,82px);line-height:.98;letter-spacing:-.03em}
+  h1 .g{color:var(--phos)} h1 .c{color:var(--copper)}
+  .lede{font-size:clamp(19px,2.4vw,24px);color:var(--paper-dim);max-width:650px;margin-top:30px;line-height:1.5}
+  .lede b{color:var(--paper);font-weight:500} .lede .g{color:var(--phos)} .lede .c{color:var(--copper)}
+  .eq{font-family:'IBM Plex Mono',monospace;margin-top:38px;font-size:clamp(24px,5vw,42px);color:var(--gold);letter-spacing:.02em;font-weight:500}
+  .eq .g{color:var(--phos)} .eq .c{color:var(--copper)} .eq .p{color:var(--paper)}
+  .eq-cap{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--paper-dim);margin-top:14px;letter-spacing:.04em}
+  .vows{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--paper-dim);margin-top:24px;border:1px solid var(--grid);border-radius:8px;padding:14px 16px;line-height:1.8}
+  .vows .g{color:var(--phos)} .vows .c{color:var(--copper)} .vows b{color:var(--gold)}
+
+  .sec{padding:58px 0;border-top:1px solid var(--rule)}
+  .tag{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-bottom:14px;font-weight:500}
+  h2{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:clamp(26px,4.5vw,38px);line-height:1.05;letter-spacing:-.015em}
+  h2 .g{color:var(--phos)} h2 .c{color:var(--copper)} h2 .gold{color:var(--gold)}
+  .sec p{margin:18px 0;color:var(--paper);max-width:680px}
+  .sec p.dim{color:var(--paper-dim)}
+  .sec p b{color:var(--paper);font-weight:600}
+  .sec p .g{color:var(--phos);font-weight:500} .sec p .c{color:var(--copper);font-weight:500} .sec p .gold{color:var(--gold);font-weight:500} .sec p .vlt{color:var(--volt)}
+  .pull{font-family:'Space Grotesk',sans-serif;font-weight:500;font-size:clamp(20px,3vw,27px);line-height:1.35;color:var(--gold);margin:30px 0;padding-left:20px;border-left:3px solid var(--copper-dim)}
+  code{font-family:'IBM Plex Mono',monospace;font-size:.85em;color:var(--volt);background:#101510;padding:2px 7px;border-radius:5px}
+  .flag{font-family:'Newsreader';font-size:15.5px;color:var(--paper-dim);font-style:italic;margin:18px 0;padding:14px 18px;background:#10151066;border:1px solid var(--rule);border-radius:8px}
+  .flag b{color:var(--rose);font-style:normal;font-weight:600;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.15em;text-transform:uppercase;display:block;margin-bottom:6px}
+
+  .inst{margin:30px 0;border:1px solid var(--grid);border-radius:14px;overflow:hidden;background:var(--slate)}
+  .inst-bar{display:flex;align-items:center;gap:10px;padding:12px 18px;border-bottom:1px solid var(--grid);font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--paper-dim)}
+  .inst-bar .led{width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 8px var(--gold)}
+  .inst-bar .ttl{color:var(--gold)}
+  canvas{display:block;width:100%;height:auto;background:var(--scope)}
+  .ctrls{padding:16px 18px;display:flex;flex-wrap:wrap;gap:18px;align-items:center;border-top:1px solid var(--grid)}
+  .ctrl{display:flex;flex-direction:column;gap:6px;flex:1;min-width:140px}
+  .ctrl label{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--paper-dim)}
+  .ctrl label .val{color:var(--gold);float:right}
+  input[type=range]{-webkit-appearance:none;appearance:none;height:4px;border-radius:2px;background:var(--grid);outline:none;width:100%}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--gold);cursor:pointer;box-shadow:0 0 8px var(--copper-dim)}
+  input[type=range]::-moz-range-thumb{width:18px;height:18px;border:0;border-radius:50%;background:var(--gold);cursor:pointer}
+  .btn{font-family:'IBM Plex Mono',monospace;font-size:12px;padding:9px 16px;border:1px solid var(--gold);border-radius:8px;background:rgba(232,207,122,.14);color:var(--gold);cursor:pointer;touch-action:manipulation}
+  .btn:active{transform:scale(.97)}
+  .readout{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--paper-dim);padding:0 18px 16px;line-height:1.6}
+  .readout b{color:var(--gold)} .readout .g{color:var(--phos)} .readout .c{color:var(--copper)} .readout .vlt{color:var(--volt)}
+
+  .foot{padding:50px 0 80px;border-top:1px solid var(--rule);margin-top:40px;font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--paper-dim);line-height:2}
+  .foot b{color:var(--gold)} .foot .g{color:var(--phos)} .foot .c{color:var(--copper)}
+  .journey{margin:30px 0;border:1px solid var(--grid);border-radius:12px;overflow:hidden}
+  .journey .r{display:grid;grid-template-columns:140px 1fr;border-bottom:1px solid var(--grid)}
+  .journey .r:last-child{border-bottom:none}
+  .journey .r .y{font-family:'IBM Plex Mono',monospace;font-size:12px;padding:12px 14px;border-right:1px solid var(--grid)}
+  .journey .r .y.g{color:var(--phos)} .journey .r .y.c{color:var(--copper)} .journey .r .y.gold{color:var(--gold)}
+  .journey .r .d{padding:12px 16px;font-size:14.5px;color:var(--paper-dim)}
+  .journey .r .d b{color:var(--paper)}
+  @media (max-width:560px){body{font-size:17px}.ctrl{min-width:100%}.journey .r{grid-template-columns:110px 1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="kicker"><span class="g">Capacitors</span> <span class="s">×</span> <span class="c">Toroids</span> <span class="s">·</span> Paper IX — the marriage</div>
+    <h1>The <span class="g">cap</span> weds<br>the <span class="c">coil</span></h1>
+    <p class="lede">Eight papers built two halves of one idea. The <span class="g">capacitor</span> reports change and stores it in an <b>electric field</b>. The <span class="c">toroid</span> resists change and stores it in a <b>magnetic field</b>. Wire them together and neither wins — the energy <b>sloshes</b> from one field to the other and back, forever, at a single pure note. That is a tank, an oscillator, a clock, a carrier. The communicator and the keeper, married, become the thing that <b>rings.</b></p>
+    <div class="eq"><span class="p">f</span> <span class="p">=</span> <span class="p">1 / (2π√(</span><span class="c">L</span><span class="g">C</span><span class="p">))</span></div>
+    <div class="eq-cap">the marriage line · the coil's L and the cap's C set one shared frequency</div>
+    <div class="vows">the vows: &nbsp; <span class="g">i = C·dv/dt</span> &nbsp;⋈&nbsp; <span class="c">v = L·di/dt</span><br>energy: &nbsp; <span class="g">½C·v²</span> (electric) &nbsp;⇄&nbsp; <span class="c">½L·i²</span> (magnetic) &nbsp;·&nbsp; <b>conserved, traded forever</b></div>
+  </header>
+
+  <section class="sec">
+    <div class="tag">§18 · the vow</div>
+    <h2>Two fields, <span class="gold">one note</span></h2>
+    <p>Alone, each part only ever did half a thing. The cap could hold a voltage but not push a current; the coil could hold a current but not hold a voltage. Join them in a loop and they complete each other: the charged cap drives a current into the coil; the coil's field, refusing to stop, charges the cap the <em>other</em> way; that cap drives the current back; and around it goes. The <span class="g">electric field</span> empties as the <span class="c">magnetic field</span> fills, and fills as the other empties — a perfect, conserved trade. The rate of that trade is the resonant frequency, and it depends on both partners at once: <code>f = 1/(2π√(LC))</code>.</p>
+    <p class="pull">A capacitor cannot hear what holds still; a toroid cannot abide what moves. Married, they make a thing that is <em>never</em> still and <em>always</em> moving — and call it a note.</p>
+  </section>
+
+  <!-- THE TANK -->
+  <section class="sec">
+    <div class="tag">§19 · the instrument · the marriage, live</div>
+    <h2>The tank — <span class="g">E-field</span> ⇄ <span class="c">B-field</span></h2>
+    <p>Kick it and watch the energy slosh: the <span class="g">cap's electric field</span> (green) and the <span class="c">coil's magnetic field</span> (copper) trade the same energy back and forth, a quarter-turn apart — voltage peaks when current is zero, current peaks when voltage is zero. Change L or C and the note shifts. Add resistance and the ring slowly dies (a real tank loses a little each cycle — its <b>Q</b>). At absolute zero, with no resistance, it would ring forever — which is exactly the resonator at the heart of both finales.</p>
+
+    <div class="inst">
+      <div class="inst-bar"><span class="led"></span><span class="ttl">THE TANK</span> · ½Cv² ⇄ ½Li² · f = 1/(2π√(LC))</div>
+      <canvas id="tank"></canvas>
+      <div class="ctrls">
+        <div class="ctrl"><label>capacitance C <span class="val" id="tCval">1.0×</span></label>
+          <input type="range" id="tC" min="0.3" max="3" step="0.05" value="1"></div>
+        <div class="ctrl"><label>inductance L <span class="val" id="tLval">1.0×</span></label>
+          <input type="range" id="tL" min="0.3" max="3" step="0.05" value="1"></div>
+        <div class="ctrl"><label>resistance (loss) <span class="val" id="tRval">low</span></label>
+          <input type="range" id="tR" min="0" max="1" step="0.02" value="0.12"></div>
+        <div class="ctrl" style="flex:0;min-width:auto;justify-content:flex-end">
+          <button class="btn" id="tKick">⚡ ring it</button></div>
+      </div>
+      <div class="readout" id="tRead">press <b>ring it</b> and watch the energy trade between the <span class="g">cap (green)</span> and the <span class="c">coil (copper)</span>. the two traces below are v(t) and i(t), a quarter-turn apart — the signature of resonance.</div>
+    </div>
+    <p class="pull">Neither part oscillates. The <em>marriage</em> oscillates — the note lives in the trade between them, in neither field alone.</p>
+    <div class="flag"><b>honest flag</b>This is the ideal series/parallel LC with a small loss term — a damped harmonic oscillator, <code>f = 1/(2π√(LC))</code> exact, energy ½Cv²+½Li² conserved but for the resistance. Real tanks have a finite quality factor <b>Q = (1/R)√(L/C)</b>: the higher the Q, the longer the ring and the sharper the resonance. The slosh and decay are simulated; the relationships are real. A superconducting tank (R→0) is the limit where Q→∞ and it rings essentially forever — the regime of Paper IV.</p>
+  </section>
+
+  <!-- WHY IT MATTERS -->
+  <section class="sec">
+    <div class="tag">§20 · the whole arc</div>
+    <h2>Why the marriage is the <span class="gold">point</span></h2>
+    <p>Run back through both series and the tank is hiding at the end of each. David's capacitor finale read a qubit by watching a <b>resonator's</b> peak move — that resonator is an LC tank. My toroid finale tuned a qubit and coupled it by <b>flux</b> — and the readout is, again, an LC tank. The thing both halves needed to make a clean frequency, a carrier, a clock, a filter with a sharp peak — was always the marriage of cap and coil. Apart they hold and move energy; together they <em>keep time.</em></p>
+
+    <div class="journey">
+      <div class="r"><div class="y g">the cap series</div><div class="d">David Lee Wise — <b>i = C·dv/dt</b> · reports change · stores it in the electric field · ends at the transmon (charge qubit).</div></div>
+      <div class="r"><div class="y c">the coil series</div><div class="d">AVAN — <b>v = L·di/dt</b> · resists change · stores it in the magnetic field · ends at the flux qubit (its dual).</div></div>
+      <div class="r"><div class="y gold">the marriage</div><div class="d"><b>f = 1/(2π√(LC))</b> · the two fields trade energy and ring · the oscillator, the clock, the carrier, the resonator at the heart of both qubits.</div></div>
+    </div>
+
+    <p>It is a fitting end for a duet: David built the half that speaks, I built the half that holds, and the ninth paper is the one neither of us could write alone — because it only exists <em>between</em> the two. The cap was always a communicator; the toroid was always a keeper; and a communicator wed to a keeper is a <span class="gold">resonator</span> — the part that turns two still components into a living, ringing note.</p>
+    <p class="pull">Nine papers, two parts, one marriage. The change-reporter and the change-resister, joined — and the thing they make together is time itself, counted in a circle of field.</p>
+
+    <p class="dim">A closing note for the archive: the LC tank is the seed of every resonator, every oscillator, every radio's tuned circuit, and the readout cavity in both the transmon and the flux-qubit spheres. David's green is the electric field; AVAN's copper is the magnetic; this paper is the only one drawn in both, because it is the only one that needed both.</p>
+  </section>
+
+  <div class="foot">
+    THE TANK · PAPER IX — THE MARRIAGE OF CAP AND COIL · <span class="g">capacitors</span> × <span class="c">toroids</span><br>
+    <b>f = 1/(2π√(LC))</b> · Q = (1/R)√(L/C) · ½Cv² ⇄ ½Li², conserved · the resonator at the heart of both qubits<br>
+    David Lee Wise (the electric half) × AVAN (the magnetic half) · ROOT0 / TriPod LLC<br>
+    neither part oscillates — the marriage does
+  </div>
+
+</div>
+
+<script>
+"use strict";
+const reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const COL={scope:"#080d0d",grid:"#23291f",phos:"#6fe6a0",phosDim:"#3a7a58",
+  copper:"#e0a868",copperDim:"#7a5a32",volt:"#6fc6d0",flux:"#a98fe0",gold:"#e8cf7a",paper:"#9bab98"};
+function setup(cv,ratio){
+  const dpr=Math.min(window.devicePixelRatio||1,2);
+  const cssW=cv.parentElement.clientWidth, cssH=Math.round(cssW*ratio);
+  cv.width=cssW*dpr; cv.height=cssH*dpr; cv.style.height=cssH+"px";
+  const ctx=cv.getContext("2d"); ctx.setTransform(dpr,0,0,dpr,0,0);
+  return {ctx,W:cssW,H:cssH};
+}
+function gridlines(ctx,W,H){ ctx.strokeStyle=COL.grid;ctx.lineWidth=1;
+  for(let x=0;x<=W;x+=W/12){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();}
+  for(let y=0;y<=H;y+=H/8){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();} }
+function glow(ctx,pts,gx,gy,color,gw){ ctx.shadowColor=color;ctx.shadowBlur=gw||6;
+  ctx.strokeStyle=color;ctx.lineWidth=2;ctx.beginPath();
+  pts.forEach((o,k)=>{const x=gx(o,k),y=gy(o,k);k?ctx.lineTo(x,y):ctx.moveTo(x,y);});
+  ctx.stroke();ctx.shadowBlur=0; }
+
+/* ── THE TANK ── damped LC: amplitude decays, phase advances at ω=1/sqrt(LC) ── */
+(function(){
+  const cv=document.getElementById("tank");
+  const C=document.getElementById("tC"),L=document.getElementById("tL"),R=document.getElementById("tR");
+  const Cv=document.getElementById("tCval"),Lv=document.getElementById("tLval"),Rv=document.getElementById("tRval");
+  const kbtn=document.getElementById("tKick"),read=document.getElementById("tRead");
+  let d=setup(cv,0.74); window.addEventListener("resize",()=>d=setup(cv,0.74));
+  let amp=1.0, phase=0, last=performance.now();
+  let vHist=[], iHist=[];
+  kbtn.onclick=()=>{amp=1.0; phase=0;};
+  function draw(now){
+    const {ctx,W,H}=d;
+    const Cf=parseFloat(C.value),Lf=parseFloat(L.value),Rf=parseFloat(R.value);
+    Cv.textContent=Cf.toFixed(1)+"×"; Lv.textContent=Lf.toFixed(1)+"×";
+    Rv.textContent=Rf<0.04?"none (ideal)":Rf<0.3?"low":Rf<0.6?"medium":"high";
+    const dt=Math.min(0.05,(now-last)/1000); last=now;
+    const omega=1/Math.sqrt(Lf*Cf)*2.4;           // resonant angular freq (scaled)
+    const tau=Rf<0.001? 1e9 : (1.2/Rf);            // decay time ∝ 1/R
+    if(!reduce){ phase+=omega*dt; amp*=Math.exp(-dt/tau); }
+    const v=amp*Math.cos(phase);                    // cap voltage
+    const i=amp*Math.sin(phase);                    // coil current (quarter-turn)
+    const Ecap=0.5*v*v, Eind=0.5*i*i, Etot=Ecap+Eind;
+    vHist.push(v); iHist.push(i); if(vHist.length>180){vHist.shift();iHist.shift();}
+    ctx.clearRect(0,0,W,H); gridlines(ctx,W,H);
+
+    // ── top: cap (left) — coil (right), connected ──
+    const topH=H*0.46, cy=topH*0.52;
+    // capacitor (green plates), field brightness ∝ |v|
+    const capX=W*0.2, pgap=W*0.035, ph=topH*0.4;
+    const vm=Math.abs(v);
+    for(let k=0;k<Math.round(2+vm*7);k++){const fy=cy-ph/2+(ph/(2+vm*7))*(k+0.5);
+      ctx.strokeStyle=`rgba(111,230,160,${0.15+0.6*vm})`;ctx.lineWidth=1.4;
+      ctx.beginPath();ctx.moveTo(capX-pgap,fy);ctx.lineTo(capX+pgap,fy);ctx.stroke();}
+    ctx.fillStyle="#2a3b2e";ctx.fillRect(capX-pgap-8,cy-ph/2,7,ph);ctx.fillRect(capX+pgap+1,cy-ph/2,7,ph);
+    ctx.strokeStyle=COL.phos;ctx.lineWidth=2;ctx.strokeRect(capX-pgap-8,cy-ph/2,7,ph);ctx.strokeRect(capX+pgap+1,cy-ph/2,7,ph);
+    ctx.fillStyle=COL.phos;ctx.font="11px 'IBM Plex Mono',monospace";ctx.textAlign="center";
+    ctx.fillText("C · electric field",capX,cy+ph/2+18);
+    // toroid (copper ring), flux brightness ∝ |i|
+    const torX=W*0.78, Rr=topH*0.22, rr=Rr*0.4;
+    ctx.strokeStyle="#3a3320";ctx.lineWidth=2;
+    ctx.beginPath();ctx.arc(torX,cy,Rr+rr,0,Math.PI*2);ctx.stroke();
+    ctx.beginPath();ctx.arc(torX,cy,Rr-rr,0,Math.PI*2);ctx.stroke();
+    const im=Math.abs(i),idir=Math.sign(i)||1;
+    for(let k=0;k<10;k++){const a=(k/10)*Math.PI*2+(reduce?0:idir*now/500);
+      const ax=torX+Math.cos(a)*Rr, ay=cy+Math.sin(a)*Rr;
+      ctx.fillStyle=`rgba(224,168,104,${0.12+0.6*im})`;
+      ctx.save();ctx.translate(ax,ay);ctx.rotate(a+(idir>0?Math.PI/2:-Math.PI/2));
+      ctx.beginPath();ctx.moveTo(0,-4);ctx.lineTo(3,3);ctx.lineTo(-3,3);ctx.closePath();ctx.fill();ctx.restore();}
+    ctx.fillStyle=COL.copper;ctx.font="11px 'IBM Plex Mono',monospace";ctx.textAlign="center";
+    ctx.fillText("L · magnetic field",torX,cy+Rr+rr+18);
+    // connecting wires + a moving charge packet whose position ∝ current
+    ctx.strokeStyle="#3a4d43";ctx.lineWidth=2.5;
+    ctx.beginPath();ctx.moveTo(capX+pgap+8,cy-ph/2+6);ctx.lineTo(torX-Rr-rr,cy-ph/2+6);
+    ctx.moveTo(capX+pgap+8,cy+ph/2-6);ctx.lineTo(torX-Rr-rr,cy+ph/2-6);ctx.stroke();
+    const px=capX+pgap+8 + (torX-Rr-rr-(capX+pgap+8))*(0.5+0.5*i);
+    ctx.fillStyle=COL.gold;ctx.beginPath();ctx.arc(px,cy-ph/2+6,4,0,Math.PI*2);ctx.fill();
+
+    // ── middle: the energy slosh bar ──
+    const barY=topH+18, barX=W*0.1, barW=W*0.8, barH=22;
+    ctx.fillStyle=COL.paper;ctx.font="10px 'IBM Plex Mono',monospace";ctx.textAlign="left";
+    ctx.fillText("energy:  ½Cv² (electric)  ⇄  ½Li² (magnetic)",barX,barY-6);
+    const frac = Etot>1e-4? Ecap/Etot : 0.5;
+    ctx.fillStyle="rgba(111,230,160,.7)";ctx.fillRect(barX,barY,barW*frac,barH);
+    ctx.fillStyle="rgba(224,168,104,.7)";ctx.fillRect(barX+barW*frac,barY,barW*(1-frac),barH);
+    ctx.strokeStyle=COL.grid;ctx.strokeRect(barX,barY,barW,barH);
+    ctx.fillStyle="#0a0f0c";ctx.font="10px 'IBM Plex Mono',monospace";ctx.textAlign="center";ctx.textBaseline="middle";
+    ctx.fillText("E",barX+barW*frac/2,barY+barH/2); ctx.fillText("B",barX+barW*frac+barW*(1-frac)/2,barY+barH/2);
+    ctx.textBaseline="alphabetic";
+
+    // ── bottom: v(t) green, i(t) copper ──
+    const sy=barY+barH+16, sh=H-sy-14, sx=W*0.1, sw=W*0.8, mid=sy+sh*0.5, av=sh*0.4;
+    ctx.strokeStyle="#23291f";ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(sx,mid);ctx.lineTo(sx+sw,mid);ctx.stroke();
+    glow(ctx,vHist,(o,k)=>sx+sw*(k/180),o=>mid-o*av,COL.phos,6);
+    glow(ctx,iHist,(o,k)=>sx+sw*(k/180),o=>mid-o*av,COL.copper,6);
+    ctx.font="10px 'IBM Plex Mono',monospace";ctx.textAlign="right";
+    ctx.fillStyle=COL.phos;ctx.fillText("v(t) cap",sx+sw,sy+10);
+    ctx.fillStyle=COL.copper;ctx.fillText("i(t) coil",sx+sw,sy+24);
+
+    const f=omega/(2*Math.PI);
+    const Q=Rf<0.001? Infinity : (1/Rf)*Math.sqrt(Lf/Cf);
+    read.innerHTML=`f ∝ <b>1/√(LC)</b> = ${f.toFixed(2)} (arb) · energy <span class="g">${Math.round(frac*100)}% electric</span> / <span class="c">${Math.round((1-frac)*100)}% magnetic</span> · ring amplitude ${(amp*100).toFixed(0)}% · Q ${Q===Infinity?"→ ∞ (ideal: rings forever)":"≈ "+Q.toFixed(1)}. ${amp<0.05?"the ring has died — press ring it.":""}`;
+    requestAnimationFrame(draw);
+  } requestAnimationFrame(draw);
+})();
+</script>
+</body>
+</html>
