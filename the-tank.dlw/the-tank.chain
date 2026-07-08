@@ -4,6 +4,6 @@ slug  : the-tank
 seal  : c8e1f4d485cb3dde4926f715e987d1f85e2cb899b41e7e163db0a53d08ac64a3
 prev  : 7897ddfb693659792ff458e20453bea35e62e777210df28d5dfa7b3c2d81631a
 link  : 1f1a4feb7128d2fe9e84554b55ec7a0904a1c6bdf95bb5f58b24e340aa0bd813
-head  : 3447d3a0533aaf1e29a8bdc67a9774884fb3ae9dbc8a17064b7a008ca3c4ec90
+head  : 13f9ace173ef2e60af38912ba329b4afcb5a38b84a0e4495e8d30327f8c99cc2
 
 — the tether: link = sha256(index|slug|seal|prev). the chain head commits to the whole corpus.
